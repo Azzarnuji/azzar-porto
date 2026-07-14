@@ -1,0 +1,254 @@
+================================================================================
+PROFIL & DOKUMENTASI PROYEK — Azzarnuji (Azzaarnuji Nur Ukhrowi)
+Base untuk Pembuatan Portfolio
+================================================================================
+
+Nama        : Azzaarnuji Nur Ukhrowi
+Peran       : Fullstack Developer · AI Integrator · Automation Engineer · System Problem Solver
+GitHub      : github.com/Azzarnuji
+LinkedIn    : linkedin.com/in/azzarnuji-nur-ukhrowi
+Email       : azzarnuzy93@gmail.com
+
+Ringkasan   : Developer fullstack yang membangun, mengotomatisasi, dan
+              memperbaiki sistem nyata — backend, AI, automation, dan DevOps.
+              Banyak sistem dikerjakan di environment privat/NDA; dokumen ini
+              merangkum proyek yang ada di GitHub (public + private) sebagai
+              bahan dasar portofolio.
+
+Total repo  : ~66 repo (38 public + ~28 private)
+Tech utama  : Python, PHP, TypeScript, Dart · FastAPI, Laravel, NestJS,
+              Flutter, Next.js, AdonisJS · PostgreSQL, MySQL, pgvector ·
+              Docker, RabbitMQ, Redis, Nginx · LLM (OpenAI/Gemini/Claude/Ollama),
+              ONNX, Qdrant, HuggingFace
+
+================================================================================
+CATATAN PENTING UNTUK PORTOFOLIO
+================================================================================
+- Beberapa proyek bersifat PRIVAT (milik klien / internal). Untuk publikasi,
+  gunakan versi "redacted/modular" yang sudah ada di repo public (mis.
+  azzarnuji-devlab) dan hindari menyebut nama klien eksplisit tanpa izin.
+- JANGAN masukkan API key / credential ke dalam narasi portofolio.
+- Soroti hasil (impact), bukan hanya daftar teknologi.
+
+================================================================================
+A. PROYEK FLAGSHIP / AKTIF (2025–2026)
+================================================================================
+
+1. ZRecruiterAI  [PRIVATE · Python/FastAPI · update terakhir: 2026-07-14]
+   ------------------------------------------------------------------------
+   Framework AI recruitment "production-grade" yang dibangun di atas FastAPI.
+   Tujuannya: otomatisasi proses rekrutmen berbasis AI (ekstraksi CV + pencarian
+   kandidat secara semantik).
+   Fitur utama:
+     • Domain cv_extractor  : ekstraksi & parsing CV (PDF/DOCX) menjadi data terstruktur.
+     • Domain search_candidate : pencarian kandidat dengan bahasa natural
+       (prompt -> SQL/semantic) tanpa UI filter manual.
+     • Multi-LLM provider   : OpenAI, Google Gemini, Anthropic Claude, Ollama
+       (abstraksi provider agar mudah diganti).
+     • Vector search         : pgvector (PostgreSQL) untuk similarity search.
+     • OCR document          : integrasi opendataloader (PyMuPDF + EasyOCR).
+     • CLI generator         : perintah `zrecruiter-ai init` (Typer + Rich).
+   Stack: FastAPI, Pydantic v2, SQLAlchemy (async) + Alembic, pgvector,
+          uv, Docker (pgvector + opendataloader service), OpenAI/Gemini SDK.
+   Arsitektur: app/{core, domains, libs, providers, shared, cli, templates}
+   Status: aktif dikembangkan (proyek utama saat ini). Perlu perbaikan:
+           config berisi credential (harus dipindah ke .env).
+
+2. rg-agent-app  [PRIVATE · Dart/Flutter · 2026-07-09]
+   ------------------------------------------------------------------------
+   Aplikasi mobile (Flutter). Struktur: lib/{screens, models, services, widgets, config}.
+   Status: tahap awal (masih default Flutter scaffold).
+
+3. rg-device-checker / rg-device-checker-2  [PRIVATE · Shell · 2026-07-06]
+   ------------------------------------------------------------------------
+   Tooling pengecekan device (iOS) menggunakan libmobiledevice-portable.
+   Digunakan untuk otomasi/validasi perangkat.
+
+4. usher-ops  [PRIVATE · Laravel 10 / Blade · 2026-04-27]
+   ------------------------------------------------------------------------
+   Operation Management Platform untuk bisnis jasa. Produk klien yang matang.
+   Fitur:
+     • Manajemen operasional : job & assignment, calendar drag-and-drop,
+       manajemen resource/staff.
+     • CRM & Sales           : database klien, invoicing (PDF/DomPDF),
+       payment gateway Midtrans, katalog produk/layanan, order management.
+     • Engagement            : smart invitations, notifikasi Telegram Bot,
+       subscriber management.
+     • Tenant & Team         : konfigurasi bisnis, user management, custom domain.
+   Stack: Laravel 10, Blade + Vanilla JS, MySQL, Midtrans, DomPDF, Telegram Bot SDK.
+   Kelengkapan: FEATURES.md, docs, systemd unit, Postman collection, Tailwind migration.
+
+5. new-template-engine  [PRIVATE · TypeScript · 2026-03-27]
+   ------------------------------------------------------------------------
+   "Invitation Theme Runtime" — library TypeScript framework-agnostic untuk
+   membangun editor template undangan dengan live preview real-time.
+   Fitur:
+     • Framework agnostic (vanilla JS, React, Vue, Angular).
+     • Zero dependencies, type-safe (TS 5.3).
+     • Real-time preview dengan iframe isolation (hindari CSS conflict).
+     • Auto form generator dari schema JSON + two-way data binding.
+     • JSON-LD generator (SEO structured data: Event/Person/Place/Product).
+     • 3 mode: preview-panel, development (SSR via IPC + Happy DOM), production.
+   Tes: Jest + Vitest. Dokumentasi lengkap (README, EXAMPLES, TESTING, CRAWLER).
+
+6. zhtech-demo-engine  [PRIVATE · TypeScript/Vite · 2026-02-04]
+   ------------------------------------------------------------------------
+   Engine template undangan (versi demo). Sudah dibundle sebagai npm package
+   (zhtech-template-engine-1.0.0.tgz) dengan vite-plugin-ipc.
+
+================================================================================
+B. LAB / R&D & AI
+================================================================================
+
+7. azzarnuji-devlab  [PRIVATE · Python · 2025-08-07]
+   ------------------------------------------------------------------------
+   "Developer Lab" — arsip eksperimen & utilitas (versi redacted dari sistem
+   internal). Isi:
+     • ai/                  : prompt-to-SQL engine, speech diarization,
+                               pipeline konversi ONNX.
+     • rabbitmq-task-decorator/ : async task queue dengan decorator @rabbit_task.
+     • automation/          : LinkedIn scraper, Windows recovery scripts.
+     • face_recog/          : face recognition (ArcFace + FasNet -> ONNX).
+     • notes/               : engineering writeups.
+   Cocok dijadikan "showcase" teknis di portofolio (versi aman untuk dipublikasi).
+
+8. talent-ai  [PRIVATE · Python · 2024-06-25]
+   ------------------------------------------------------------------------
+   Sistem AI candidate search (chat_gemini). Cikal bakal ZRecruiterAI:
+   prompt-to-SQL + integrasi Gemini, dijalankan via gunicorn.
+
+================================================================================
+C. CLIENT / COMPANY PROJECTS (PRIVATE)
+================================================================================
+
+9.  Kalbe group (Visitor & RPT systems)
+    - VMS-Kalbe-New, VMS-Kalbe        : Visitor Management System (JavaScript/Laravel)
+    - RPT-Kalbe-Backend               : Laravel/PHP API
+    - RPT-Kalbe-Frontend              : JavaScript frontend
+    - DAST                            : JavaScript project
+
+10. TemanHidup (dating/relationship platform)
+    - api-temanhidup                  : Backend AdonisJS (TypeScript) + MySQL
+    - temanhidup.id                   : Frontend Next.js (TypeScript)
+
+11. Chrome / Talent tooling
+    - api-chrome                      : Python (Selenium/WebDriver) automation API
+    - api-chrome-ext, chrome-ext-talent : Chrome extension (ext repo kosong)
+
+12. Lainnya
+    - ikada-web-management            : Laravel app (manajemen web)
+    - kamandaka                       : Web statis (CSS/vanilla PHP)
+    - yapi-sripsi                     : Aplikasi skripsi (PHP native + MySQL)
+    - usherops-platform               : repo kosong (placeholder)
+
+================================================================================
+D. OPEN-SOURCE / PUBLIC (SUDAH MATANG)
+================================================================================
+
+13. fastapi-opinionated-core  [Python · 2025-12-31]
+    Engine framework FastAPI "opinionated": decorator routing (@Controller, @Get...),
+    auto controller discovery (app/domains), plugin system dgn lifecycle hooks,
+    CLI generator, enhanced logger, duplicate-route detection.
+
+14. fastapi-opinionated-starter  [Python · 2025-12-06]
+    Template aplikasi lengkap di atas core: domain-driven (controllers/services/queues),
+    contoh plugin Socket.IO & EventBus, CLI scaffolding.
+
+15. fastapi-opinionated-socket  [Python · 2025-11-15]
+    Plugin Socket.IO untuk framework fastapi-opinionated.
+
+16. fastapi-opinionated-eventbus  [Python · 2025-11-15]
+    Plugin EventBus (event-driven internal) untuk framework fastapi-opinionated.
+
+17. fastapi-opinionated-chat-realtime  [HTML · 2025-11-15]
+    Demo chat realtime (Socket.IO) untuk framework fastapi-opinionated.
+
+18. talent-insider-nestjs-kafka  [TypeScript · 2026-03-04]
+    Library NestJS untuk Outbox Pattern + Kafka (reliable delivery, CDC via
+    TypeORM Subscriber, Global Subscriber, recursion guard, auto-cleanup, CLI
+    migration). Dokumentasi pro-level (JSDoc Indonesia).
+
+19. llm_orchestrator  [Python · 2025-08-13]
+    Library orkestrasi AI agent: LLM-powered semantic tool selection + dynamic
+    API execution. Gemini (text+embedding) + Qdrant vector search, factory
+    pattern, validasi schema. Ada demo Streamlit (llmorchestrator.streamlit.app).
+
+20. linkedin_scraper  [HTML · 2025-06-10]
+    Library scraping LinkedIn untuk data user (internal candidate enrichment).
+
+21. talent-insider  [PHP/Laravel · 2024-03-15]
+    Legacy system perusahaan (migrasi ke Laravel 10).
+
+22. test-kandidat  [PHP · 2024-02-19]
+    Tool tes kandidat (internal HR).
+
+23. bukber  [PHP · 2024-08-29]
+    Aplikasi internal (bukber = buka bersama event).
+
+================================================================================
+E. AKADEMIK / STUDENT PROJECTS (2020–2024, PUBLIC)
+================================================================================
+
+- skripsi-arya, project-skripsi        : Proyek skripsi (HTML)
+- Application_Cryptography            : Tugas kriptografi (Python)
+- WP2_AzzarnujiNurUkhrowi, WP2-Rental-Mobil, WP2-Project-Desa : Web Programming 2 (PHP/Laravel)
+- SistemManajemenBSTK, absensi_santri, absensi, pontren_new,
+  pontrendarulmuttaqin, pendaftaranpontren : Sistem pesantren (PHP/CSS)
+- ci4app, toko-kita, html, ADT, gns    : Latihan web/CI4 (CSS/JS)
+- template-engine                      : Eksperimen template engine (JavaScript) — cikal bakal new-template-engine
+- Porto-Project                        : Eksperimen frontend (TypeScript)
+- Py, Pythonexe, PyMysql, DasarPemograman, Covid19-Tracker : Tugas Python dasar
+- latihan-git, AzzarnujiNurUkhrowi17200359, Azzarnuji : Latihan & profil README
+
+================================================================================
+F. TEMA BESAR & POLA YANG BERULANG
+================================================================================
+- Recruitment / HR        : ZRecruiterAI, talent-ai, talent-insider, test-kandidat, linkedin_scraper
+- Undangan / Invitation   : new-template-engine, zhtech-demo-engine, template-engine
+- Operations Platform     : usher-ops
+- Framework / Library     : fastapi-opinionated-*, talent-insider-nestjs-kafka, llm_orchestrator
+- AI / Automation         : azzarnuji-devlab, face_recog, rabbitmq-task-decorator
+
+Gaya arsitektur yang konsisten:
+  • Domain-driven design + separation of concerns
+  • Plugin / provider abstraction (mudah ganti LLM, broker, dsb)
+  • Decorator-based routing & CLI generator
+  • Dokumentasi README yang detail pada proyek matang
+
+================================================================================
+G. REKOMENDASI UNTUK PORTFOLIO
+================================================================================
+1. TULISKAN NARASI PER PROYEK: Masalah -> Solusi -> Tech -> Dampak (metrics bila ada).
+2. PINDAHKAN KE PUBLIC (versi aman): azzarnuji-devlab sudah siap; untuk ZRecruiterAI
+   buat versi redacted tanpa credential.
+3. PERBAIKI KEAMANAN: ZRecruiterAI menyimpan API key di config -> revoke & pindah ke .env.
+4. LENGKAPI README/description pada repo yang masih kosong (ikada, rg-*, VMS, dsb).
+5. PILIH 3–5 SHOWCASE TERBAIK: ZRecruiterAI, usher-ops, new-template-engine,
+   fastapi-opinionated-core, talent-insider-nestjs-kafka.
+6. BUAT PORTFOLIO WEBSITE: saat ini azzarnuji-portofolio baru 1 file index.html.
+
+================================================================================
+H. DAFTAR REPO (REFERENSI CEPAT)
+================================================================================
+PUBLIC:
+  azzarnuji-portofolio, talent-insider-nestjs-kafka, fastapi-opinionated-core,
+  fastapi-opinionated-starter, fastapi-opinionated-chat-realtime,
+  fastapi-opinionated-socket, fastapi-opinionated-eventbus, llm_orchestrator,
+  Azzarnuji, linkedin_scraper, skripsi-arya, bukber, project-skripsi,
+  template-engine, talent-insider, test-kandidat, Porto-Project,
+  SistemManajemenBSTK, Application_Cryptography, latihan-git, WP2_AzzarnujiNurUkhrowi,
+  WP2-Rental-Mobil, WP2-Project-Desa, toko-kita, ADT, pontren_new, html, ci4app,
+  pontrendarulmuttaqin, absensi_santri, absensi, pendaftaranpontren,
+  AzzarnujiNurUkhrowi17200359, gns, Py, Pythonexe, PyMysql, Covid19-Tracker,
+  DasarPemograman, opensource.guide
+
+PRIVATE (sebagian):
+  ZRecruiterAI, rg-agent-app, rg-device-checker, rg-device-checker-2, usher-ops,
+  usherops-platform, ikada-web-management, zhtech-demo-engine, new-template-engine,
+  azzarnuji-devlab, yapi-sripsi, api-temanhidup, temanhidup.id, api-chrome,
+  api-chrome-ext, chrome-ext-talent, VMS-Kalbe-New, VMS-Kalbe, DAST,
+  RPT-Kalbe-Frontend, RPT-Kalbe-Backend, kamandaka, talent-ai
+
+================================================================================
+AKHIR DOKUMEN
+================================================================================
