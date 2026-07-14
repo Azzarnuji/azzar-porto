@@ -394,4 +394,161 @@
       }
     });
   });
+
+  /* ============================================================
+     CHAT OVERLAY
+     ============================================================ */
+  var chatFab = document.getElementById("chatFab");
+  var chatOverlay = document.getElementById("chatOverlay");
+  var chatClose = document.getElementById("chatClose");
+  var chatBody = document.getElementById("chatBody");
+  var chatInput = document.getElementById("chatInput");
+  var chatSend = document.getElementById("chatSend");
+
+  var chatHistory = [];
+  var chatLoading = false;
+
+  chatFab.addEventListener("click", function () {
+    closeModal();
+    chatOverlay.classList.add("open");
+    setTimeout(function () { chatInput.focus(); }, 100);
+  });
+
+  chatClose.addEventListener("click", function () {
+    chatOverlay.classList.remove("open");
+  });
+
+  chatOverlay.addEventListener("click", function (e) {
+    if (e.target === chatOverlay) chatOverlay.classList.remove("open");
+  });
+
+  function addChatMsg(role, text) {
+    var div = document.createElement("div");
+    div.className = "chat-msg " + role;
+    div.textContent = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return div;
+  }
+
+  function sendChat() {
+    var msg = chatInput.value.trim();
+    if (!msg || chatLoading) return;
+    chatInput.value = "";
+
+    var info = chatBody.querySelector(".chat-info");
+    if (info) info.remove();
+
+    addChatMsg("user", msg);
+    chatHistory.push({ role: "user", content: msg });
+
+    var el = addChatMsg("bot", "");
+    el.innerHTML = "<span></span><span></span><span></span>";
+    el.classList.add("loading");
+    chatLoading = true;
+    chatSend.disabled = true;
+
+    var buffer = "";
+    var partialLine = "";
+
+    fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg, history: chatHistory.slice(-20) }),
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().then(function (d) { throw new Error(d.error || "Server error"); });
+      }
+      var reader = r.body.getReader();
+      var decoder = new TextDecoder();
+
+      function processEvents(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          if (!line) continue;
+          if (!line.startsWith("data: ")) continue;
+          try {
+            var data = JSON.parse(line.slice(6));
+            if (data.error) {
+              el.classList.remove("loading");
+              el.className = "chat-msg error";
+              el.textContent = "Error: " + data.error;
+              chatLoading = false;
+              chatSend.disabled = false;
+              return true;
+            }
+            if (data.done) {
+              buffer = data.full;
+              el.classList.remove("loading");
+              el.innerHTML = marked.parse(data.full);
+              chatBody.scrollTop = chatBody.scrollHeight;
+              continue;
+            }
+            if (data.content) {
+              buffer += data.content;
+              el.classList.remove("loading");
+              el.innerHTML = marked.parse(buffer);
+              chatBody.scrollTop = chatBody.scrollHeight;
+            }
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function readChunk() {
+        reader.read().then(function (result) {
+          if (result.done) {
+            if (partialLine.startsWith("data: ")) {
+              try {
+                var data = JSON.parse(partialLine.slice(6));
+                if (data.done) {
+                  buffer = data.full;
+                  el.classList.remove("loading");
+                  el.innerHTML = marked.parse(data.full);
+                  chatBody.scrollTop = chatBody.scrollHeight;
+                } else if (data.content) {
+                  buffer += data.content;
+                  el.classList.remove("loading");
+                  el.innerHTML = marked.parse(buffer);
+                  chatBody.scrollTop = chatBody.scrollHeight;
+                }
+              } catch (e) {}
+            }
+            chatHistory.push({ role: "assistant", content: buffer });
+            chatLoading = false;
+            chatSend.disabled = false;
+            chatInput.focus();
+            return;
+          }
+
+          var text = partialLine + decoder.decode(result.value, { stream: true });
+          var lines = text.split("\n");
+          partialLine = lines.pop() || "";
+
+          var hadError = processEvents(lines);
+          if (hadError) return;
+
+          readChunk();
+        }).catch(function (e) {
+          el.classList.remove("loading");
+          el.className = "chat-msg error";
+          el.textContent = "Error: " + e.message;
+          chatLoading = false;
+          chatSend.disabled = false;
+        });
+      }
+
+      readChunk();
+    }).catch(function (e) {
+      el.classList.remove("loading");
+      el.className = "chat-msg error";
+      el.textContent = "Error: " + e.message;
+      chatLoading = false;
+      chatSend.disabled = false;
+      chatInput.focus();
+    });
+  }
+
+  chatSend.addEventListener("click", sendChat);
+  chatInput.addEventListener("keydown", function (e) { if (e.key === "Enter") sendChat(); });
 })();
